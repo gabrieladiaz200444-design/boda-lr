@@ -8,7 +8,6 @@
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   body{font-family:'Cormorant Garamond',serif;color:#4a3f35}
-  /* PORTADA CON TU FOTO L&R */
   #portada{height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;background:url('Foto-Portada.jpg.PNG');background-size:cover;background-position:center;position:relative;cursor:pointer;padding:35px 16px 55px}
   #portada::after{content:'';position:absolute;inset:0;background:linear-gradient(to top, rgba(255,255,255,.95) 0%, transparent 45%)}
   .nombres-arriba{position:relative;z-index:2;text-align:center;margin-top:18px}
@@ -17,7 +16,6 @@
   .portada-abajo p{letter-spacing:3px;font-size:12px;text-transform:uppercase;color:#7a6a55;margin-top:5px}
   .tocar{margin-top:18px;background:#8a6d4b;color:#fff;padding:13px 28px;border-radius:50px;font-family:sans-serif;font-size:13px;letter-spacing:1px;animation:latido 1.5s infinite;display:inline-block}
   @keyframes latido{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-  /* INVITACION CON FOTO ANILLOS */
   #invitacion{display:none;min-height:100vh;background:linear-gradient(rgba(255,255,255,.82),rgba(255,255,255,.82)), url('Foto-Anillos.jpg.jpg');background-size:cover;background-position:center;background-attachment:fixed;padding:25px 16px 60px;text-align:center}
   .card{background:rgba(255,253,248,.94);max-width:520px;margin:0 auto;padding:32px 22px;border:1px solid #e8dcc3;box-shadow:0 15px 35px rgba(0,0,0,.12)}
   h1{font-family:'Great Vibes',cursive;font-size:54px;color:#8a6d4b;line-height:1}
@@ -37,7 +35,6 @@
 </audio>
 <button class="musica" onclick="toggleMusica()">🎵</button>
 
-<!-- PORTADA -->
 <div id="portada" onclick="abrirCarta()">
   <div class="nombres-arriba">
     <h2>Liz Ojeda & Rubén Chávez</h2>
@@ -48,7 +45,6 @@
   </div>
 </div>
 
-<!-- INVITACION -->
 <div id="invitacion">
   <div class="card">
     <p style="letter-spacing:3px;font-size:11px">CON AMOR TE INVITAMOS</p>
@@ -67,21 +63,21 @@
     <hr style="margin:25px 0;border:none;border-top:1px solid #eee">
     <h3 style="font-family:'Great Vibes',cursive;font-size:32px">Confirmar Asistencia</h3>
     <p style="font-size:13px">Por favor confirma antes del <b>25 de Diciembre de 2026</b></p>
-    <form name="confirmacion-liz-ruben" method="POST" data-netlify="true">
-      <input type="text" name="nombre" placeholder="Tu nombre completo" required>
-      <input type="tel" name="whatsapp" placeholder="Tu WhatsApp">
-      <select name="asistencia" required>
+    <form onsubmit="return enviarWhatsApp(event)">
+      <input type="text" id="nombre" placeholder="Tu nombre completo" required>
+      <input type="tel" id="whatsapp" placeholder="Tu WhatsApp">
+      <select id="asistencia" required>
         <option value="">¿Vas a asistir?</option>
-        <option value="Si, voy">Sí, voy ✨</option>
-        <option value="No puedo">No puedo 😢</option>
+        <option value="Sí, voy ✨">Sí, voy ✨</option>
+        <option value="No puedo 😢">No puedo 😢</option>
       </select>
-      <select name="acompanantes">
+      <select id="acompanantes">
         <option value="Solo yo">Voy solo/a</option>
-        <option value="2 personas">Somos 2 personas</option>
-        <option value="3 personas">Somos 3 personas</option>
-        <option value="4+ personas">Somos 4 o más</option>
+        <option value="Somos 2 personas">Somos 2 personas</option>
+        <option value="Somos 3 personas">Somos 3 personas</option>
+        <option value="Somos 4 o más">Somos 4 o más</option>
       </select>
-      <input type="text" name="mensaje" placeholder="Mensaje para Liz & Rubén (opcional)">
+      <input type="text" id="mensaje" placeholder="Mensaje para Liz & Rubén (opcional)">
       <button type="submit" class="btn" style="border:none;width:100%;cursor:pointer">CONFIRMAR 💌</button>
     </form>
     <p style="margin-top:22px;font-family:'Great Vibes',cursive;font-size:28px">¡Te esperamos con amor!</p>
@@ -99,6 +95,17 @@ function abrirCarta(){
 function toggleMusica(){
   let a=document.getElementById('musica');
   if(a.paused) a.play(); else a.pause();
+}
+function enviarWhatsApp(e){
+  e.preventDefault();
+  let nombre=document.getElementById('nombre').value;
+  let whatsapp=document.getElementById('whatsapp').value;
+  let asistencia=document.getElementById('asistencia').value;
+  let acomp=document.getElementById('acompanantes').value;
+  let mensaje=document.getElementById('mensaje').value;
+  let texto="Hola Liz & Rubén ✨ Soy "+nombre+"%0AWhatsApp: "+whatsapp+"%0AAsistencia: "+asistencia+"%0A"+acomp+"%0AMensaje: "+mensaje;
+  window.open("https://wa.me/595985420316?text="+texto,"_blank");
+  return false;
 }
 const meta=new Date('2026-12-31T20:00:00').getTime();
 setInterval(()=>{
