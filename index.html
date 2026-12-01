@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liz & Rubén - 31.12.2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital@0;1&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:'Cormorant Garamond',serif;color:#4a3f35}
+  /* PORTADA CON TU FOTO L&R */
+  #portada{height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;background:url('foto-portada.jpg');background-size:cover;background-position:center;position:relative;cursor:pointer}
+  #portada::after{content:'';position:absolute;inset:0;background:linear-gradient(to top, rgba(255,255,255,.95) 0%, transparent 45%)}
+  .portada-texto{position:relative;z-index:2;text-align:center;padding-bottom:55px}
+  .portada-texto h2{font-family:'Great Vibes',cursive;font-size:44px;color:#8a6d4b;font-weight:400}
+  .portada-texto p{letter-spacing:3px;font-size:12px;text-transform:uppercase;color:#7a6a55;margin-top:5px}
+  .tocar{margin-top:18px;background:#8a6d4b;color:#fff;padding:13px 28px;border-radius:50px;font-family:sans-serif;font-size:13px;letter-spacing:1px;animation:latido 1.5s infinite;display:inline-block}
+  @keyframes latido{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+  /* INVITACION CON FOTO ANILLOS */
+  #invitacion{display:none;min-height:100vh;background:linear-gradient(rgba(255,255,255,.82),rgba(255,255,255,.82)), url('foto-anillos.jpg');background-size:cover;background-position:center;background-attachment:fixed;padding:25px 16px 60px;text-align:center}
+  .card{background:rgba(255,253,248,.94);max-width:520px;margin:0 auto;padding:32px 22px;border:1px solid #e8dcc3;box-shadow:0 15px 35px rgba(0,0,0,.12)}
+  h1{font-family:'Great Vibes',cursive;font-size:54px;color:#8a6d4b;line-height:1}
+  .fecha{font-size:19px;letter-spacing:3px;margin:15px 0;line-height:1.5}
+  .divider{font-size:22px;color:#c9a86a;margin:8px 0}
+  .btn{display:inline-block;background:#8a6d4b;color:#fff !important;padding:14px 28px;border-radius:50px;text-decoration:none;margin:10px 5px;font-family:sans-serif;font-size:14px}
+  #countdown{display:flex;justify-content:center;gap:8px;margin:20px 0}
+  #countdown div{background:#fff;padding:12px 6px;border:1px solid #e8dcc3;min-width:62px}
+  #countdown b{display:block;font-size:22px}
+  input,select{width:100%;padding:13px;margin:8px 0;border:1px solid #ddd;border-radius:10px;font-size:15px}
+  .musica{position:fixed;bottom:15px;right:15px;background:#fff;border-radius:50%;width:52px;height:52px;border:1px solid #ddd;font-size:20px;z-index:99;cursor:pointer;box-shadow:0 5px 15px rgba(0,0,0,.15)}
+</style>
+</head>
+<body>
+<audio id="musica" loop>
+  <!-- Música instrumental estilo Evangeline, sin cantar -->
+  <source src="https://cdn.pixabay.com/audio/2023/10/29/audio_..._piano.mp3" type="audio/mpeg">
+</audio>
+<button class="musica" onclick="toggleMusica()">🎵</button>
+
+<!-- PORTADA -->
+<div id="portada" onclick="abrirCarta()">
+  <div class="portada-texto">
+    <h2>Liz Ojeda & Rubén Chávez</h2>
+    <p>Tenemos algo que contarte</p>
+    <div class="tocar">✨ TOCA PARA ABRIR ✨</div>
+  </div>
+</div>
+
+<!-- INVITACION -->
+<div id="invitacion">
+  <div class="card">
+    <p style="letter-spacing:3px;font-size:11px">CON AMOR TE INVITAMOS</p>
+    <h1>Liz Ojeda<br>& Rubén Chávez</h1>
+    <div class="divider">❦</div>
+    <p style="font-size:17px;line-height:1.5">Queremos cerrar el año contigo<br>celebrando el amor, la familia<br>y un nuevo comienzo.</p>
+    <div class="fecha">JUEVES<br><b style="font-size:36px">31</b><br>DICIEMBRE • 2026<br>20:00 HS</div>
+    <div id="countdown">
+      <div><b id="d">0</b>Días</div>
+      <div><b id="h">0</b>Horas</div>
+      <div><b id="m">0</b>Min</div>
+      <div><b id="s">0</b>Seg</div>
+    </div>
+    <a class="btn" href="https://maps.app.goo.gl/1csBn4qKiQykW4eu5?g_st=ic" target="_blank">📍 VER UBICACIÓN</a>
+    <p style="font-size:13px;margin-top:5px;color:#888">Toca para ver cómo llegar</p>
+    <hr style="margin:25px 0;border:none;border-top:1px solid #eee">
+    <h3 style="font-family:'Great Vibes',cursive;font-size:32px">Confirmar Asistencia</h3>
+    <p style="font-size:13px">Por favor confirma antes del <b>25 de Diciembre de 2026</b></p>
+    <form name="confirmacion-liz-ruben" method="POST" data-netlify="true">
+      <input type="text" name="nombre" placeholder="Tu nombre completo" required>
+      <input type="tel" name="whatsapp" placeholder="Tu WhatsApp">
+      <select name="asistencia" required>
+        <option value="">¿Vas a asistir?</option>
+        <option value="Si, voy">Sí, voy ✨</option>
+        <option value="No puedo">No puedo 😢</option>
+      </select>
+      <select name="acompanantes">
+        <option value="Solo yo">Voy solo/a</option>
+        <option value="2 personas">Somos 2 personas</option>
+        <option value="3 personas">Somos 3 personas</option>
+        <option value="4+ personas">Somos 4 o más</option>
+      </select>
+      <input type="text" name="mensaje" placeholder="Mensaje para Liz & Rubén (opcional)">
+      <button type="submit" class="btn" style="border:none;width:100%;cursor:pointer">CONFIRMAR 💌</button>
+    </form>
+    <p style="margin-top:22px;font-family:'Great Vibes',cursive;font-size:28px">¡Te esperamos con amor!</p>
+    <p style="font-size:11px;letter-spacing:2px;color:#aaa">L & R • 31.12.2026</p>
+  </div>
+</div>
+
+<script>
+function abrirCarta(){
+  document.getElementById('portada').style.display='none';
+  document.getElementById('invitacion').style.display='block';
+  document.getElementById('musica').play().catch(()=>{});
+  window.scrollTo(0,0);
+}
+function toggleMusica(){
+  let a=document.getElementById('musica');
+  if(a.paused) a.play(); else a.pause();
+}
+const meta=new Date('2026-12-31T20:00:00').getTime();
+setInterval(()=>{
+  let diff=meta-new Date().getTime(); if(diff<0) diff=0;
+  document.getElementById('d').innerText=Math.floor(diff/86400000);
+  document.getElementById('h').innerText=Math.floor(diff%86400000/3600000);
+  document.getElementById('m').innerText=Math.floor(diff%3600000/60000);
+  document.getElementById('s').innerText=Math.floor(diff%60000/1000);
+},1000);
+</script>
+</body>
+</html>
