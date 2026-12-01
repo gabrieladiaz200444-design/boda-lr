@@ -10,15 +10,16 @@
   body{font-family:'Cormorant Garamond',serif;color:#4a3f35}
   #portada{height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;background:url('Foto-Portada.jpg.PNG');background-size:cover;background-position:center;position:relative;cursor:pointer;padding:35px 16px 55px}
   #portada::after{content:'';position:absolute;inset:0;background:linear-gradient(to top, rgba(255,255,255,.95) 0%, transparent 45%)}
-  .nombres-arriba{position:relative;z-index:2;text-align:center;margin-top:18px}
+  .nombres-arriba{position:relative;z-index:2;text-align:center;margin-top:115px}
   .nombres-arriba h2{font-family:'Great Vibes',cursive;font-size:40px;color:#8a6d4b;font-weight:400;line-height:1.1;text-shadow:0 2px 10px rgba(255,255,255,.9)}
   .portada-abajo{position:relative;z-index:2;text-align:center;padding-bottom:5px}
   .portada-abajo p{letter-spacing:3px;font-size:12px;text-transform:uppercase;color:#7a6a55;margin-top:5px}
   .tocar{margin-top:18px;background:#8a6d4b;color:#fff;padding:13px 28px;border-radius:50px;font-family:sans-serif;font-size:13px;letter-spacing:1px;animation:latido 1.5s infinite;display:inline-block}
   @keyframes latido{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-  #invitacion{display:none;min-height:100vh;background:linear-gradient(rgba(255,255,255,.82),rgba(255,255,255,.82)), url('Foto-Anillos.jpg.jpg');background-size:cover;background-position:center;background-attachment:fixed;padding:25px 16px 60px;text-align:center}
-  .card{background:rgba(255,253,248,.94);max-width:520px;margin:0 auto;padding:32px 22px;border:1px solid #e8dcc3;box-shadow:0 15px 35px rgba(0,0,0,.12)}
-  h1{font-family:'Great Vibes',cursive;font-size:54px;color:#8a6d4b;line-height:1}
+  #invitacion{display:none;min-height:100vh;background:linear-gradient(rgba(255,255,255,.82),rgba(255,255,255,.82)), url('Foto-Anillos.jpg.jpg');background-size:cover;background-position:center;background-attachment:fixed;padding:25px 16px 40px;text-align:center}
+  .card{background:rgba(255,253,248,.94);max-width:520px;margin:0 auto;padding:38px 22px 32px;border:1px solid #e8dcc3;box-shadow:0 15px 35px rgba(0,0,0,.12)}
+  h1{font-family:'Great Vibes',cursive;font-size:54px;color:#8a6d4b;line-height:1.1;margin-top:22px}
+  .con-amor{letter-spacing:3px;font-size:11px;margin-bottom:8px}
   .fecha{font-size:19px;letter-spacing:3px;margin:15px 0;line-height:1.5}
   .divider{font-size:22px;color:#c9a86a;margin:8px 0}
   .btn{display:inline-block;background:#8a6d4b;color:#fff !important;padding:14px 28px;border-radius:50px;text-decoration:none;margin:10px 5px;font-family:sans-serif;font-size:14px}
@@ -27,6 +28,10 @@
   #countdown b{display:block;font-size:22px}
   input,select{width:100%;padding:13px;margin:8px 0;border:1px solid #ddd;border-radius:10px;font-size:15px}
   .musica{position:fixed;bottom:15px;right:15px;background:#fff;border-radius:50%;width:52px;height:52px;border:1px solid #ddd;font-size:20px;z-index:99;cursor:pointer;box-shadow:0 5px 15px rgba(0,0,0,.15)}
+  #confirmacion{display:none;min-height:100vh;background:linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.35)), url('Foto-Confirmar.jpg.jpg');background-size:cover;background-position:center;background-attachment:fixed;padding:40px 16px 60px;text-align:center}
+  .card-confirmar{background:rgba(255,253,248,.88);max-width:520px;margin:0 auto;padding:32px 22px;border:1px solid #e8dcc3;box-shadow:0 15px 35px rgba(0,0,0,.15)}
+  #completado{display:none;text-align:center;padding:20px 10px}
+  #completado .check{font-size:60px;margin-bottom:10px}
 </style>
 </head>
 <body>
@@ -47,7 +52,7 @@
 
 <div id="invitacion">
   <div class="card">
-    <p style="letter-spacing:3px;font-size:11px">CON AMOR TE INVITAMOS</p>
+    <p class="con-amor">CON AMOR TE INVITAMOS</p>
     <h1>Liz Ojeda<br>& Rubén Chávez</h1>
     <div class="divider">❦</div>
     <p style="font-size:17px;line-height:1.5">Queremos cerrar el año contigo<br>celebrando el amor, la familia<br>y un nuevo comienzo.</p>
@@ -60,10 +65,14 @@
     </div>
     <a class="btn" href="https://maps.app.goo.gl/1csBn4qKiQykW4eu5?g_st=ic" target="_blank">📍 VER UBICACIÓN</a>
     <p style="font-size:13px;margin-top:5px;color:#888">Toca para ver cómo llegar</p>
-    <hr style="margin:25px 0;border:none;border-top:1px solid #eee">
-    <h3 style="font-family:'Great Vibes',cursive;font-size:32px">Confirmar Asistencia</h3>
-    <p style="font-size:13px">Por favor confirma antes del <b>25 de Diciembre de 2026</b></p>
-    <form onsubmit="return enviarWhatsApp(event)">
+  </div>
+</div>
+
+<div id="confirmacion">
+  <div class="card-confirmar">
+    <h3 style="font-family:'Great Vibes',cursive;font-size:38px;color:#8a6d4b">Confirmar Asistencia</h3>
+    <p style="font-size:13px;margin-bottom:10px">Por favor confirma antes del <b>25 de Diciembre de 2026</b></p>
+    <form id="form-confirmar" onsubmit="return enviarCorreo(event)">
       <input type="text" id="nombre" placeholder="Tu nombre completo" required>
       <input type="tel" id="whatsapp" placeholder="Tu WhatsApp">
       <select id="asistencia" required>
@@ -78,8 +87,13 @@
         <option value="Somos 4 o más">Somos 4 o más</option>
       </select>
       <input type="text" id="mensaje" placeholder="Mensaje para Liz & Rubén (opcional)">
-      <button type="submit" class="btn" style="border:none;width:100%;cursor:pointer">CONFIRMAR 💌</button>
+      <button type="submit" id="btn-confirmar" class="btn" style="border:none;width:100%;cursor:pointer">CONFIRMAR 💌</button>
     </form>
+    <div id="completado">
+      <div class="check">✔️</div>
+      <h3 style="font-size:26px;color:#2e7d32;margin-bottom:8px">¡COMPLETADO!</h3>
+      <p style="font-size:17px;line-height:1.5">¡Ya está!<br>Ya nos llegó tu confirmación.<br>¡Gracias! ✨</p>
+    </div>
     <p style="margin-top:22px;font-family:'Great Vibes',cursive;font-size:28px">¡Te esperamos con amor!</p>
     <p style="font-size:11px;letter-spacing:2px;color:#aaa">L & R • 31.12.2026</p>
   </div>
@@ -89,6 +103,7 @@
 function abrirCarta(){
   document.getElementById('portada').style.display='none';
   document.getElementById('invitacion').style.display='block';
+  document.getElementById('confirmacion').style.display='block';
   document.getElementById('musica').play().catch(()=>{});
   window.scrollTo(0,0);
 }
@@ -96,15 +111,32 @@ function toggleMusica(){
   let a=document.getElementById('musica');
   if(a.paused) a.play(); else a.pause();
 }
-function enviarWhatsApp(e){
+async function enviarCorreo(e){
   e.preventDefault();
-  let nombre=document.getElementById('nombre').value;
-  let whatsapp=document.getElementById('whatsapp').value;
-  let asistencia=document.getElementById('asistencia').value;
-  let acomp=document.getElementById('acompanantes').value;
-  let mensaje=document.getElementById('mensaje').value;
-  let texto="Hola Liz & Rubén ✨ Soy "+nombre+"%0AWhatsApp: "+whatsapp+"%0AAsistencia: "+asistencia+"%0A"+acomp+"%0AMensaje: "+mensaje;
-  window.open("https://wa.me/595985420316?text="+texto,"_blank");
+  let btn=document.getElementById('btn-confirmar');
+  btn.innerText='Enviando...';
+  btn.disabled=true;
+  let datos={
+    nombre: document.getElementById('nombre').value,
+    whatsapp: document.getElementById('whatsapp').value,
+    asistencia: document.getElementById('asistencia').value,
+    acompanantes: document.getElementById('acompanantes').value,
+    mensaje: document.getElementById('mensaje').value,
+    _subject: 'Nueva confirmación - Liz & Rubén'
+  };
+  try{
+    await fetch('https://formsubmit.co/ajax/lizojeda316@gmail.com',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body: JSON.stringify(datos)
+    });
+    document.getElementById('form-confirmar').style.display='none';
+    document.getElementById('completado').style.display='block';
+  }catch(err){
+    alert('Hubo un error, intentá de nuevo por favor.');
+    btn.innerText='CONFIRMAR 💌';
+    btn.disabled=false;
+  }
   return false;
 }
 const meta=new Date('2026-12-31T20:00:00').getTime();
