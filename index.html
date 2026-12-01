@@ -9,11 +9,12 @@
   *{margin:0;padding:0;box-sizing:border-box}
   body{font-family:'Cormorant Garamond',serif;color:#4a3f35}
   /* PORTADA CON TU FOTO L&R */
-  #portada{height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;background:url('Foto-Portada.jpg.PNG');background-size:cover;background-position:center;position:relative;cursor:pointer}
+  #portada{height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;background:url('Foto-Portada.jpg.PNG');background-size:cover;background-position:center;position:relative;cursor:pointer;padding:35px 16px 55px}
   #portada::after{content:'';position:absolute;inset:0;background:linear-gradient(to top, rgba(255,255,255,.95) 0%, transparent 45%)}
-  .portada-texto{position:relative;z-index:2;text-align:center;padding-bottom:55px}
-  .portada-texto h2{font-family:'Great Vibes',cursive;font-size:44px;color:#8a6d4b;font-weight:400;margin-top:60px}
-  .portada-texto p{letter-spacing:3px;font-size:12px;text-transform:uppercase;color:#7a6a55;margin-top:5px}
+  .nombres-arriba{position:relative;z-index:2;text-align:center;margin-top:18px}
+  .nombres-arriba h2{font-family:'Great Vibes',cursive;font-size:40px;color:#8a6d4b;font-weight:400;line-height:1.1;text-shadow:0 2px 10px rgba(255,255,255,.9)}
+  .portada-abajo{position:relative;z-index:2;text-align:center;padding-bottom:5px}
+  .portada-abajo p{letter-spacing:3px;font-size:12px;text-transform:uppercase;color:#7a6a55;margin-top:5px}
   .tocar{margin-top:18px;background:#8a6d4b;color:#fff;padding:13px 28px;border-radius:50px;font-family:sans-serif;font-size:13px;letter-spacing:1px;animation:latido 1.5s infinite;display:inline-block}
   @keyframes latido{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
   /* INVITACION CON FOTO ANILLOS */
@@ -32,15 +33,16 @@
 </head>
 <body>
 <audio id="musica" loop>
-  <!-- Música instrumental estilo Evangeline, sin cantar -->
   <source src="musica.mp3.mp3" type="audio/mpeg">
 </audio>
 <button class="musica" onclick="toggleMusica()">🎵</button>
 
 <!-- PORTADA -->
 <div id="portada" onclick="abrirCarta()">
-  <div class="portada-texto">
+  <div class="nombres-arriba">
     <h2>Liz Ojeda & Rubén Chávez</h2>
+  </div>
+  <div class="portada-abajo">
     <p>Tenemos algo que contarte</p>
     <div class="tocar">✨ TOCA PARA ABRIR ✨</div>
   </div>
