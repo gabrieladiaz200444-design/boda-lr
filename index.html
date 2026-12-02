@@ -41,13 +41,8 @@
 <button class="musica" onclick="toggleMusica()">🎵</button>
 
 <div id="portada" onclick="abrirCarta()">
-  <div class="nombres-arriba">
-    <h2>Liz Ojeda & Rubén Chávez</h2>
-  </div>
-  <div class="portada-abajo">
-    <p>Tenemos algo que contarte</p>
-    <div class="tocar">✨ TOCA PARA ABRIR ✨</div>
-  </div>
+  <div class="nombres-arriba"><h2>Liz Ojeda & Rubén Chávez</h2></div>
+  <div class="portada-abajo"><p>Tenemos algo que contarte</p><div class="tocar">✨ TOCA PARA ABRIR ✨</div></div>
 </div>
 
 <div id="invitacion">
@@ -57,12 +52,7 @@
     <div class="divider">❦</div>
     <p style="font-size:17px;line-height:1.5">Queremos cerrar el año contigo<br>celebrando el amor, la familia<br>y un nuevo comienzo.</p>
     <div class="fecha">JUEVES<br><b style="font-size:36px">31</b><br>DICIEMBRE • 2026<br>20:00 HS</div>
-    <div id="countdown">
-      <div><b id="d">0</b>Días</div>
-      <div><b id="h">0</b>Horas</div>
-      <div><b id="m">0</b>Min</div>
-      <div><b id="s">0</b>Seg</div>
-    </div>
+    <div id="countdown"><div><b id="d">0</b>Días</div><div><b id="h">0</b>Horas</div><div><b id="m">0</b>Min</div><div><b id="s">0</b>Seg</div></div>
     <a class="btn" href="https://maps.app.goo.gl/1csBn4qKiQykW4eu5?g_st=ic" target="_blank">📍 VER UBICACIÓN</a>
     <p style="font-size:13px;margin-top:5px;color:#888">Toca para ver cómo llegar</p>
   </div>
@@ -72,21 +62,25 @@
   <div class="card-confirmar">
     <h3 style="font-family:'Great Vibes',cursive;font-size:38px;color:#8a6d4b">Confirmar Asistencia</h3>
     <p style="font-size:13px;margin-bottom:10px">Por favor confirma antes del <b>25 de Diciembre de 2026</b></p>
-    <form id="form-confirmar" onsubmit="return enviarCorreo(event)">
-      <input type="text" id="nombre" placeholder="Tu nombre completo" required>
-      <input type="tel" id="whatsapp" placeholder="Tu WhatsApp">
-      <select id="asistencia" required>
+    <iframe name="oculto" style="display:none"></iframe>
+    <form id="form-confirmar" action="https://formsubmit.co/lizojeda316@gmail.com" method="POST" target="oculto" onsubmit="mostrarCompletado()">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_subject" value="Nueva confirmación - Liz & Rubén">
+      <input type="hidden" name="_template" value="table">
+      <input type="text" name="Nombre" placeholder="Tu nombre completo" required>
+      <input type="tel" name="WhatsApp" placeholder="Tu WhatsApp">
+      <select name="Asistencia" required>
         <option value="">¿Vas a asistir?</option>
         <option value="Sí, voy ✨">Sí, voy ✨</option>
         <option value="No puedo 😢">No puedo 😢</option>
       </select>
-      <select id="acompanantes">
+      <select name="Acompanantes">
         <option value="Solo yo">Voy solo/a</option>
         <option value="Somos 2 personas">Somos 2 personas</option>
         <option value="Somos 3 personas">Somos 3 personas</option>
         <option value="Somos 4 o más">Somos 4 o más</option>
       </select>
-      <input type="text" id="mensaje" placeholder="Mensaje para Liz & Rubén (opcional)">
+      <input type="text" name="Mensaje" placeholder="Mensaje para Liz & Rubén (opcional)">
       <button type="submit" id="btn-confirmar" class="btn" style="border:none;width:100%;cursor:pointer">CONFIRMAR 💌</button>
     </form>
     <div id="completado">
@@ -111,33 +105,12 @@ function toggleMusica(){
   let a=document.getElementById('musica');
   if(a.paused) a.play(); else a.pause();
 }
-async function enviarCorreo(e){
-  e.preventDefault();
-  let btn=document.getElementById('btn-confirmar');
-  btn.innerText='Enviando...';
-  btn.disabled=true;
-  let datos={
-    nombre: document.getElementById('nombre').value,
-    whatsapp: document.getElementById('whatsapp').value,
-    asistencia: document.getElementById('asistencia').value,
-    acompanantes: document.getElementById('acompanantes').value,
-    mensaje: document.getElementById('mensaje').value,
-    _subject: 'Nueva confirmación - Liz & Rubén'
-  };
-  try{
-    await fetch('https://formsubmit.co/ajax/lizojeda316@gmail.com',{
-      method:'POST',
-      headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body: JSON.stringify(datos)
-    });
+function mostrarCompletado(){
+  setTimeout(()=>{
     document.getElementById('form-confirmar').style.display='none';
     document.getElementById('completado').style.display='block';
-  }catch(err){
-    alert('Hubo un error, intentá de nuevo por favor.');
-    btn.innerText='CONFIRMAR 💌';
-    btn.disabled=false;
-  }
-  return false;
+  },500);
+  return true;
 }
 const meta=new Date('2026-12-31T20:00:00').getTime();
 setInterval(()=>{
